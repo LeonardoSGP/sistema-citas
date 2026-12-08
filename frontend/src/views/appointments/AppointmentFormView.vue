@@ -154,8 +154,8 @@ const patients = ref<Patient[]>([])
 const patientSearch = ref('')
 const showPatientResults = ref(false)
 const showNewPatient = ref(false)
-const startHours = Array.from({ length: 6 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
-const endHours = Array.from({ length: 7 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const startHours = Array.from({ length: 8 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const endHours = Array.from({ length: 9 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
 
 const filteredPatients = computed(() => {
   const query = patientSearch.value.trim().toLocaleLowerCase('es')
@@ -193,7 +193,7 @@ const errors = reactive({
 function setEndTimeFromStart() {
   if (!form.horaInicio) return
   const [hours, minutes] = form.horaInicio.split(':').map(Number)
-  const endHours = Math.min(hours + 1, 14)
+  const endHours = Math.min(hours + 1, 16)
   form.horaFin = `${String(endHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 }
 
@@ -216,8 +216,8 @@ function validate() {
     errors.horaInicio = 'Las citas deben iniciar a partir de las 08:00'
     valid = false
   }
-  if (form.horaFin && form.horaFin > '14:00') {
-    errors.horaFin = 'Las citas deben terminar a más tardar a las 14:00'
+  if (form.horaFin && form.horaFin > '16:00') {
+    errors.horaFin = 'Las citas deben terminar a más tardar a las 16:00'
     valid = false
   }
   if (form.horaInicio && form.horaFin && form.horaFin <= form.horaInicio) {

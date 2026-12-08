@@ -1,7 +1,7 @@
 import prisma from '../config/database';
 
 const OPENING_TIME = '08:00';
-const CLOSING_TIME = '14:00';
+const CLOSING_TIME = '16:00';
 const BUSINESS_TIME_ZONE = 'America/Mexico_City';
 
 function getBusinessDateString(date = new Date()): string {
@@ -31,10 +31,10 @@ function validateBusinessHours(horaInicio: string, horaFin: string) {
     throw new Error('Las citas deben iniciar a partir de las 08:00');
   }
   if (horaInicio >= CLOSING_TIME) {
-    throw new Error('La última hora de inicio disponible es a las 13:00');
+    throw new Error('La última hora de inicio disponible es a las 15:00');
   }
   if (horaFin > CLOSING_TIME) {
-    throw new Error('Las citas deben terminar a más tardar a las 14:00');
+    throw new Error('Las citas deben terminar a más tardar a las 16:00');
   }
   if (horaFin <= horaInicio) {
     throw new Error('La hora de fin debe ser posterior a la hora de inicio');

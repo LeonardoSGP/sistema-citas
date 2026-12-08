@@ -302,8 +302,8 @@ const deleteError = ref('')
 const rescheduleLoading = ref(false)
 const rescheduleError = ref('')
 const rescheduleForm = ref({ fecha: '', horaInicio: '', horaFin: '' })
-const startHours = Array.from({ length: 6 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
-const endHours = Array.from({ length: 7 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const startHours = Array.from({ length: 8 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const endHours = Array.from({ length: 9 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
 const statuses: AppointmentStatus[] = ['Programada', 'Atendida', 'No asistió']
 const detailId = () => props.appointmentId || (route.params.id ? Number(route.params.id) : 0)
 
@@ -330,7 +330,7 @@ function scheduleNextAppointment() {
 function setRescheduleEndTime() {
   if (!rescheduleForm.value.horaInicio) return
   const hour = Number(rescheduleForm.value.horaInicio.slice(0, 2))
-  rescheduleForm.value.horaFin = `${String(Math.min(hour + 1, 14)).padStart(2, '0')}:00`
+  rescheduleForm.value.horaFin = `${String(Math.min(hour + 1, 16)).padStart(2, '0')}:00`
 }
 
 async function submitReschedule() {

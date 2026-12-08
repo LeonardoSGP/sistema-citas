@@ -369,8 +369,8 @@ const rescheduleAppt = ref<Appointment | null>(null)
 const rescheduleLoading = ref(false)
 const rescheduleError = ref('')
 const rescheduleForm = ref({ fecha: '', horaInicio: '', horaFin: '' })
-const appointmentStartHours = Array.from({ length: 6 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
-const appointmentEndHours = Array.from({ length: 7 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const appointmentStartHours = Array.from({ length: 8 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
+const appointmentEndHours = Array.from({ length: 9 }, (_, index) => `${String(index + 8).padStart(2, '0')}:00`)
 
 function openReschedule(appt: Appointment) {
   rescheduleAppt.value = appt
@@ -391,7 +391,7 @@ function closeReschedule() {
 function setRescheduleEndTime() {
   if (!rescheduleForm.value.horaInicio) return
   const [hours, minutes] = rescheduleForm.value.horaInicio.split(':').map(Number)
-  const endHours = Math.min(hours + 1, 14)
+  const endHours = Math.min(hours + 1, 16)
   rescheduleForm.value.horaFin = `${String(endHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 }
 
@@ -409,8 +409,8 @@ async function submitReschedule() {
     rescheduleError.value = 'Las citas deben iniciar a partir de las 08:00'
     return
   }
-  if (rescheduleForm.value.horaFin > '14:00') {
-    rescheduleError.value = 'Las citas deben terminar a más tardar a las 14:00'
+  if (rescheduleForm.value.horaFin > '16:00') {
+    rescheduleError.value = 'Las citas deben terminar a más tardar a las 16:00'
     return
   }
   if (!rescheduleForm.value.horaInicio.endsWith(':00') || !rescheduleForm.value.horaFin.endsWith(':00')) {
